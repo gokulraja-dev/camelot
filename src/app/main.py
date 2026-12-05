@@ -1,9 +1,11 @@
-
 from fastapi import FastAPI
 from sqlalchemy import text
 from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator
 from app.database.session import engine
+
+# Import the modules and routers for the application
+from app.modules.organizations.router import router as organization_router
 
 # Application startup and shutdown events
 @asynccontextmanager
@@ -34,3 +36,6 @@ async def database_health_check() -> dict[str, str]:
         await connection.execute(text("SELECT 1"))
 
     return {"status": "healthy", "database": "connected"}
+
+# Organization router inclusion
+app.include_router(organization_router)
